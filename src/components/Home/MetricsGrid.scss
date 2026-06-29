@@ -1,0 +1,82 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+}
+
+.metric-card {
+  @include card;
+  @include flex-center;
+  gap: $spacing-md;
+  padding: $spacing-lg;
+  min-height: 100px;
+  transition: transform $transition-base, box-shadow $transition-base;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+    border-color: $primary-color;
+  }
+
+  &__icon {
+    font-size: 2rem;
+  }
+
+  &__info {
+    @include flex-column;
+    align-items: flex-start;
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: var(--text-secondary);
+    margin: 0 0 $spacing-xs 0;
+  }
+
+  &__value {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  &--skeleton {
+    @include flex-column;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__skeleton-label {
+    width: 80%;
+    height: 16px;
+    border-radius: $radius-sm;
+    background: linear-gradient(
+      90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-tertiary) 50%,
+      var(--bg-secondary) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  &__skeleton-value {
+    width: 60%;
+    height: 24px;
+    border-radius: $radius-sm;
+    background: linear-gradient(
+      90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-tertiary) 50%,
+      var(--bg-secondary) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+}

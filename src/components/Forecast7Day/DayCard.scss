@@ -1,0 +1,61 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.day-card {
+  @include card;
+  @include flex-column;
+  align-items: center;
+  padding: $spacing-lg;
+  min-width: 120px;
+  transition: transform $transition-base, box-shadow $transition-base;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+    border-color: $primary-color;
+  }
+
+  &--today {
+    background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+    color: white;
+    border-color: $primary-color;
+
+    .day-card__day,
+    .day-card__temp {
+      color: white;
+    }
+  }
+
+  &__day {
+    font-size: $font-size-base;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: $spacing-md;
+  }
+
+  &__icon {
+    font-size: 2.5rem;
+    margin-bottom: $spacing-md;
+  }
+
+  &__temperatures {
+    @include flex-column;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  &__temp {
+    font-size: $font-size-base;
+    font-weight: 500;
+
+    &--high {
+      color: var(--text-primary);
+    }
+
+    &--low {
+      color: var(--text-secondary);
+    }
+  }
+}

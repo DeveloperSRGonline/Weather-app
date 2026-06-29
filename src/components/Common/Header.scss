@@ -1,0 +1,89 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: $spacing-lg 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: $shadow-sm;
+
+  &__container {
+    @include flex-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+  }
+
+  &__location {
+    @include flex-column;
+    align-items: flex-start;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  &__location-name {
+    font-size: $font-size-sm;
+    color: var(--text-secondary);
+    margin: $spacing-xs 0 0 0;
+  }
+
+  &__actions {
+    @include flex-center;
+    gap: $spacing-sm;
+  }
+
+  &__theme-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: $radius-full;
+    width: 40px;
+    height: 40px;
+    @include flex-center;
+    cursor: pointer;
+    transition: all $transition-base;
+    font-size: $font-size-lg;
+
+    &:hover {
+      background: var(--bg-tertiary);
+      transform: scale(1.05);
+    }
+  }
+
+  &__refresh-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: $radius-full;
+    width: 40px;
+    height: 40px;
+    @include flex-center;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover:not(:disabled) {
+      background: var(--bg-tertiary);
+      transform: scale(1.05);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__refresh-icon {
+    font-size: $font-size-lg;
+
+    &.spinning {
+      animation: spin 1s linear infinite;
+    }
+  }
+}

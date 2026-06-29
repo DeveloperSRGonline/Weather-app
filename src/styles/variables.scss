@@ -1,0 +1,70 @@
+// Colors - Professional bluish theme
+$primary-color: #5B8DEF;
+$primary-light: #7AA5F2;
+$primary-dark: #4A75D0;
+$secondary-color: #6c757d;
+$accent-color: #5B8DEF;
+$success-color: #10b981;
+$error-color: #ef4444;
+$warning-color: #f59e0b;
+
+// Light theme
+$bg-primary: #f0f4f8;
+$bg-secondary: #ffffff;
+$bg-tertiary: #e8edf3;
+$text-primary: #1a202c;
+$text-secondary: #4a5568;
+$text-tertiary: #718096;
+$border-color: #e2e8f0;
+
+// Dark theme - Professional dark bluish
+$bg-primary-dark: #0f172a;
+$bg-secondary-dark: #1e293b;
+$bg-tertiary-dark: #334155;
+$text-primary-dark: #f1f5f9;
+$text-secondary-dark: #cbd5e1;
+$text-tertiary-dark: #94a3b8;
+$border-color-dark: #334155;
+
+// Spacing
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+$spacing-2xl: 3rem;
+$spacing-3xl: 4rem;
+
+// Font sizes
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.25rem;
+$font-size-2xl: 1.5rem;
+$font-size-3xl: 1.875rem;
+$font-size-4xl: 2.25rem;
+
+// Border radius - Modern rounded corners
+$radius-sm: 0.375rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$radius-xl: 1.25rem;
+$radius-full: 9999px;
+
+// Shadows - Subtle professional shadows
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+// Transitions
+$transition-fast: 150ms;
+$transition-base: 300ms;
+$transition-slow: 500ms;
+
+// Breakpoints
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;

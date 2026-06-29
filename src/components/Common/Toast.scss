@@ -1,0 +1,72 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.toast {
+  @include flex-center;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  background: var(--bg-secondary);
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  position: fixed;
+  top: $spacing-xl;
+  right: $spacing-xl;
+  z-index: 1000;
+  min-width: 300px;
+  max-width: 400px;
+  animation: slideInRight $transition-base ease-out;
+  border: 1px solid var(--border-color);
+
+  &--visible {
+    opacity: 1;
+  }
+
+  &:not(.toast--visible) {
+    opacity: 0;
+    animation: fadeOut $transition-base ease-out;
+  }
+
+  &--success {
+    border-left: 4px solid $success-color;
+  }
+
+  &--error {
+    border-left: 4px solid $error-color;
+  }
+
+  &--warning {
+    border-left: 4px solid $warning-color;
+  }
+
+  &--info {
+    border-left: 4px solid $primary-color;
+  }
+
+  &__icon {
+    font-size: $font-size-lg;
+  }
+
+  &__message {
+    flex: 1;
+    font-size: $font-size-base;
+    color: var(--text-primary);
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    font-size: $font-size-lg;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    @include flex-center;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+}

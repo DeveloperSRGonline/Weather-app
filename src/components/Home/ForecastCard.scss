@@ -1,0 +1,115 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.forecast-card {
+  @include card;
+  margin-top: $spacing-xl;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 $spacing-lg 0;
+  }
+
+  &__list {
+    @include flex-column;
+    gap: $spacing-sm;
+  }
+
+  &__item {
+    @include flex-between;
+    padding: $spacing-md 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__day {
+    font-size: $font-size-base;
+    font-weight: 500;
+    color: var(--text-primary);
+    min-width: 80px;
+  }
+
+  &__icon {
+    font-size: 1.5rem;
+  }
+
+  &__temperatures {
+    @include flex-center;
+    gap: $spacing-md;
+  }
+
+  &__temp {
+    font-size: $font-size-base;
+    font-weight: 500;
+    min-width: 50px;
+    text-align: right;
+
+    &--high {
+      color: var(--text-primary);
+    }
+
+    &--low {
+      color: var(--text-secondary);
+    }
+  }
+
+  &__skeleton {
+    @include flex-column;
+    gap: $spacing-sm;
+  }
+
+  &__skeleton-item {
+    @include flex-between;
+    padding: $spacing-md 0;
+  }
+
+  &__skeleton-day {
+    width: 80px;
+    height: 20px;
+    border-radius: $radius-sm;
+    background: linear-gradient(
+      90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-tertiary) 50%,
+      var(--bg-secondary) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  &__skeleton-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(
+      90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-tertiary) 50%,
+      var(--bg-secondary) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  &__skeleton-temp {
+    width: 50px;
+    height: 20px;
+    border-radius: $radius-sm;
+    background: linear-gradient(
+      90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-tertiary) 50%,
+      var(--bg-secondary) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+}

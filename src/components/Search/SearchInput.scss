@@ -1,0 +1,92 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.search-input {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+
+  &__container {
+    @include flex-center;
+    gap: $spacing-md;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: $radius-lg;
+    padding: $spacing-sm $spacing-md;
+    transition: border-color $transition-base, box-shadow $transition-base;
+
+    &:focus-within {
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba(91, 141, 239, 0.15);
+    }
+  }
+
+  &__icon {
+    font-size: $font-size-lg;
+    color: var(--text-tertiary);
+  }
+
+  &__field {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: $font-size-base;
+    color: var(--text-primary);
+    background: transparent;
+
+    &::placeholder {
+      color: var(--text-tertiary);
+    }
+  }
+
+  &__loading {
+    font-size: $font-size-base;
+    animation: spin 1s linear infinite;
+  }
+
+  &__results {
+    position: absolute;
+    top: calc(100% + $spacing-sm);
+    left: 0;
+    right: 0;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 100;
+    @include scrollbar;
+  }
+
+  &__result-item {
+    width: 100%;
+    @include flex-between;
+    padding: $spacing-md $spacing-lg;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background $transition-fast;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: var(--bg-secondary);
+    }
+  }
+
+  &__result-name {
+    font-size: $font-size-base;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  &__result-country {
+    font-size: $font-size-sm;
+    color: var(--text-secondary);
+  }
+}

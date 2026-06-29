@@ -1,0 +1,13 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.home {
+  min-height: calc(100vh - 80px);
+  padding: $spacing-xl 0;
+  background: var(--bg-secondary);
+
+  &__search {
+    margin-bottom: $spacing-xl;
+    @include flex-center;
+  }
+}

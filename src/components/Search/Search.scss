@@ -1,0 +1,46 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.search {
+  padding: $spacing-xl 0;
+
+  &__container {
+    @include flex-center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-xl;
+    flex-wrap: wrap;
+  }
+
+  &__geo-btn {
+    @include button;
+    @include flex-center;
+    gap: $spacing-sm;
+    background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+    color: white;
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $radius-lg;
+    font-weight: 500;
+    transition: all $transition-base;
+    border: none;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, $primary-light 0%, $primary-color 100%);
+      transform: translateY(-2px);
+      box-shadow: $shadow-md;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &__geo-icon {
+    font-size: $font-size-lg;
+  }
+
+  &__geo-text {
+    font-size: $font-size-base;
+  }
+}

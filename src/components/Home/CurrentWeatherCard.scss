@@ -1,0 +1,123 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+@import '../../styles/animations.scss';
+
+.current-weather-card {
+  @include card;
+  @include flex-column;
+  align-items: center;
+  text-align: center;
+  padding: $spacing-2xl;
+  min-height: 300px;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+
+  &__main {
+    @include flex-center;
+    gap: $spacing-xl;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__icon-container {
+    @include flex-center;
+    gap: $spacing-md;
+    position: relative;
+  }
+
+  &__icon {
+    font-size: 6rem;
+    line-height: 1;
+  }
+
+  &__day-night {
+    font-size: 1.5rem;
+    position: absolute;
+    top: 0;
+    right: -10px;
+  }
+
+  &__temperature {
+    @include flex-column;
+    align-items: flex-start;
+  }
+
+  &__temp-value {
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+
+  &__feels-like {
+    font-size: $font-size-base;
+    color: var(--text-secondary);
+    margin-top: $spacing-sm;
+  }
+
+  &__info {
+    @include flex-column;
+    align-items: center;
+  }
+
+  &__description {
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 $spacing-sm 0;
+    text-transform: capitalize;
+  }
+
+  &__location {
+    font-size: $font-size-base;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  &__skeleton {
+    @include flex-column;
+    align-items: center;
+    gap: $spacing-lg;
+    width: 100%;
+  }
+
+  &__skeleton-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(
+      90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-tertiary) 50%,
+      var(--bg-secondary) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  &__skeleton-temp {
+    width: 200px;
+    height: 80px;
+    border-radius: $radius-md;
+    background: linear-gradient(
+      90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-tertiary) 50%,
+      var(--bg-secondary) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  &__skeleton-desc {
+    width: 150px;
+    height: 24px;
+    border-radius: $radius-md;
+    background: linear-gradient(
+      90deg,
+      var(--bg-secondary) 25%,
+      var(--bg-tertiary) 50%,
+      var(--bg-secondary) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+}
